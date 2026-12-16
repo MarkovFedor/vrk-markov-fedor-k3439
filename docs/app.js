@@ -1,6 +1,3 @@
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
 const menuButton = document.querySelector('#menu-button');
 const sidebar = document.querySelector('#sidebar');
 const tocLinks = [...document.querySelectorAll('.toc a')];
