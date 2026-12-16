@@ -1,6 +1,3 @@
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
 # Сайт отчёта LearnSQL
 
 Статический сайт лабораторной работы 2. Содержимое исходного отчёта находится в `docs/report.md`; страница `docs/index.html` генерируется из него. Шаблон и стили самостоятельные, без внешних CDN и серверной части.
