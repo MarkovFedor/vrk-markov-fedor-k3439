@@ -1,6 +1,7 @@
 """Build a static reading page from the unchanged lab report."""
 from pathlib import Path
 import html
+import hashlib
 import re
 import sys
 
@@ -21,6 +22,12 @@ def wrap_table(match):
 
 body = re.sub(r'<table>.*?</table>', wrap_table, body, flags=re.S)
 template = (ROOT / 'tools/report-site-template.html').read_text()
+for source_name, placeholder in [('styles.css', '{{STYLE_FILE}}'), ('app.js', '{{SCRIPT_FILE}}')]:
+    asset = (site_dir / source_name).read_bytes()
+    stem, suffix = source_name.rsplit('.', 1)
+    filename = f'{stem}.{hashlib.sha256(asset).hexdigest()[:12]}.{suffix}'
+    (site_dir / filename).write_bytes(asset)
+    template = template.replace(placeholder, filename)
 page = template.replace('<!-- CONTENT -->', body).replace('<!-- TOC -->', parser.toc)
 (site_dir / 'index.html').write_text(page)
 print(f'Built index.html: {len(source)} source characters; {len(re.findall(r"<table>", body))} tables')
